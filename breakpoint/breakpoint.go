@@ -33,6 +33,9 @@ func GetCurrent() BreakPoint {
 func GetFromWidth(width int) BreakPoint {
 	for _, breakPoint := range BreakPoints {
 		if width < breakPointWidths[breakPoint] {
+			if breakPoint == xs {
+				return xs
+			}
 			return breakPoint - 1
 		}
 	}
